@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>JavaScript Visual Decision Engine</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+margin:0;
+background:#020617;
+color:white;
+}
+
+
+header{
+text-align:center;
+padding:35px;
+}
+
+header h1{
+font-size:38px;
+color:#38bdf8;
+}
+
+
+
+.container{
+width:95%;
+margin:auto;
+}
+
+
+
+.layout{
+
+display:grid;
+grid-template-columns:280px 1fr 320px;
+gap:20px;
+
+}
+
+
+.panel{
+
+background:#0f172a;
+padding:20px;
+border-radius:20px;
+border:1px solid #334155;
+
+}
+
+
+
+h2{
+color:#7dd3fc;
+}
+
+
+
+button{
+
+background:#06b6d4;
+border:none;
+padding:8px 15px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+
+}
+
+
+button:hover{
+background:#0284c7;
+}
+
+
+
+input,select{
+
+width:100%;
+padding:8px;
+margin:5px 0;
+border-radius:8px;
+border:none;
+
+}
+
+
+
+/* Variables */
+
+.variable{
+
+background:#1e293b;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+
+display:flex;
+justify-content:space-between;
+
+}
+
+
+
+
+/* Toolbox */
+
+
+.toolbox div{
+
+background:#1e293b;
+padding:15px;
+margin:12px 0;
+border-radius:10px;
+cursor:grab;
+
+}
+
+
+
+/* Flow */
+
+.flow{
+
+min-height:650px;
+
+background:#111827;
+
+border:2px dashed #475569;
+
+padding:20px;
+
+border-radius:20px;
+
+}
+
+
+
+.block{
+
+position:relative;
+
+width:340px;
+
+margin:20px auto;
+
+padding:20px;
+
+border-radius:15px;
+
+text-align:center;
+
+background:#1e293b;
+
+border:2px solid #38bdf8;
+
+transition:.5s;
+
+}
+
+
+
+.if{
+
+background:#312e81;
+
+}
+
+
+
+.switch{
+
+background:#78350f;
+
+}
+
+
+
+.else{
+
+background:#450a0a;
+
+}
+
+
+
+.output{
+
+background:#14532d;
+
+}
+
+
+
+
+.remove{
+
+position:absolute;
+
+right:10px;
+
+top:10px;
+
+background:#ef4444;
+
+font-size:12px;
+
+padding:5px;
+
+}
+
+
+
+.active{
+
+box-shadow:
+0 0 30px #22c55e;
+
+transform:scale(1.05);
+
+}
+
+
+.fail{
+
+box-shadow:
+0 0 30px #ef4444;
+
+}
+
+
+
+
+.caseRow{
+
+display:flex;
+
+gap:5px;
+
+margin:8px 0;
+
+}
+
+
+
+.caseRow input{
+
+flex:1;
+
+}
+
+
+
+.caseRow button{
+
+background:#ef4444;
+
+}
+
+
+
+
+.log{
+
+height:350px;
+
+overflow:auto;
+
+background:#020617;
+
+padding:15px;
+
+border-radius:15px;
+
+color:#4ade80;
+
+font-family:monospace;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<header>
+
+<h1>
+⚡ JavaScript Visual Decision Engine
+</h1>
+
+<p>
+Build and execute IF, ELSE and SWITCH logic visually
+</p>
+
+</header>
+
+
+
+
+<div class="container">
+
+
+<div class="layout">
+
+
+
+<!-- LEFT -->
+
+
+<div class="panel">
+
+
+<h2>📦 Variables</h2>
+
+
+<button onclick="createVariable()">
++ Add Variable
+</button>
+
+
+<div id="variables"></div>
+
+
+
+<hr>
+
+
+<h2>🧩 Blocks</h2>
+
+
+<div class="toolbox">
+
+
+<div draggable="true"
+ondragstart="drag(event,'if')">
+
+❓ IF Condition
+
+</div>
+
+
+
+<div draggable="true"
+ondragstart="drag(event,'else')">
+
+🔴 ELSE
+
+</div>
+
+
+
+<div draggable="true"
+ondragstart="drag(event,'switch')">
+
+🎯 SWITCH CASE
+
+</div>
+
+
+
+<div draggable="true"
+ondragstart="drag(event,'output')">
+
+✅ OUTPUT
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- CENTER -->
+
+
+<div class="panel">
+
+
+<h2>
+🚀 Flow
+</h2>
+
+
+<div id="flow"
+class="flow"
+ondragover="allow(event)"
+ondrop="drop(event)">
+
+START
+
+</div>
+
+
+<br>
+
+
+<button onclick="runFlow()">
+▶ Run
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- RIGHT -->
+
+
+<div class="panel">
+
+
+<h2>
+📜 Execution
+</h2>
+
+
+<div id="log"
+class="log">
+
+Waiting...
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+<script>
+
+
+let variables={};
+
+
+
+function createVariable(){
+
+
+let name=
+prompt("Variable name");
+
+
+let value=
+prompt("Value");
+
+
+
+if(!name)return;
+
+
+
+variables[name]=value;
+
+
+renderVariables();
+
+
+}
+
+
+
+function renderVariables(){
+
+
+let div=
+document.getElementById("variables");
+
+
+div.innerHTML="";
+
+
+
+Object.keys(variables)
+.forEach(v=>{
+
+
+div.innerHTML+=`
+
+<div class="variable">
+
+${v}
+
+<span>
+${variables[v]}
+</span>
+
+
+</div>
+
+
+`;
+
+});
+
+
+}
+
+
+
+
+function drag(e,type){
+
+e.dataTransfer
+.setData("type",type);
+
+}
+
+
+
+function allow(e){
+
+e.preventDefault();
+
+}
+
+
+
+
+function drop(e){
+
+e.preventDefault();
+
+
+let type=
+e.dataTransfer.getData("type");
+
+
+
+let id=
+Date.now();
+
+
+
+let block=
+document.createElement("div");
+
+
+block.id=id;
+
+
+block.className=
+"block "+type;
+
+
+
+let html="";
+
+
+
+html+=`
+
+<button class="remove"
+onclick="removeBlock(${id})">
+🗑
+</button>
+
+`;
+
+
+
+
+if(type==="if"){
+
+
+html+=`
+
+<h3>❓ IF CONDITION</h3>
+
+
+<select class="var">
+
+${Object.keys(variables)
+.map(v=>`<option>${v}</option>`)
+.join("")}
+
+</select>
+
+
+
+<select class="operator">
+
+<option>></option>
+<option><</option>
+<option>===</option>
+<option>!==</option>
+
+</select>
+
+
+<input class="compare"
+placeholder="value">
+
+
+`;
+
+}
+
+
+
+
+
+if(type==="switch"){
+
+
+html+=`
+
+<h3>🎯 SWITCH CASE</h3>
+
+
+<select class="switchVar">
+
+${Object.keys(variables)
+.map(v=>`<option>${v}</option>`)
+.join("")}
+
+</select>
+
+
+
+<div class="cases">
+
+
+</div>
+
+
+<button onclick="addCase(this)">
++ Add Case
+</button>
+
+
+
+<button onclick="addDefault(this)">
++ Default
+</button>
+
+
+`;
+
+}
+
+
+
+
+
+if(type==="else"){
+
+
+html+=`
+
+<h3>
+🔴 ELSE
+</h3>
+
+`;
+
+}
+
+
+
+
+
+if(type==="output"){
+
+
+html+=`
+
+<h3>
+✅ OUTPUT
+</h3>
+
+`;
+
+}
+
+
+
+block.innerHTML=html;
+
+
+document.getElementById("flow")
+.appendChild(block);
+
+
+}
+
+
+
+
+
+function removeBlock(id){
+
+document.getElementById(id)
+.remove();
+
+}
+
+
+
+
+
+
+function addCase(btn){
+
+
+let cases=
+btn.previousElementSibling;
+
+
+let row=
+document.createElement("div");
+
+
+row.className="caseRow";
+
+
+row.innerHTML=`
+
+<input placeholder="case">
+
+<input placeholder="output">
+
+
+<button onclick="this.parentElement.remove()">
+❌
+</button>
+
+
+`;
+
+
+
+cases.appendChild(row);
+
+
+}
+
+
+
+
+
+function addDefault(btn){
+
+
+let cases=
+btn.previousElementSibling.previousElementSibling;
+
+
+
+let row=
+document.createElement("div");
+
+
+row.className="caseRow";
+
+
+row.innerHTML=`
+
+<input value="default" disabled>
+
+<input placeholder="default output">
+
+
+<button onclick="this.parentElement.remove()">
+❌
+</button>
+
+`;
+
+
+
+cases.appendChild(row);
+
+
+}
+
+
+
+
+
+async function runFlow(){
+
+
+let log=
+document.getElementById("log");
+
+
+log.innerHTML="";
+
+
+
+let blocks=
+document.querySelectorAll(".block");
+
+
+
+for(let block of blocks){
+
+
+
+block.classList.remove(
+"active",
+"fail"
+);
+
+
+
+await wait();
+
+
+
+log.innerHTML+=
+"<br>▶ Running "
++
+block.innerText.split("\n")[0];
+
+
+
+
+
+if(block.classList.contains("if")){
+
+
+let variable=
+block.querySelector(".var").value;
+
+
+let op=
+block.querySelector(".operator").value;
+
+
+let compare=
+block.querySelector(".compare").value;
+
+
+let actual=
+variables[variable];
+
+
+
+let result=false;
+
+
+if(op==">")
+result=actual>compare;
+
+
+if(op=="<")
+result=actual<compare;
+
+
+if(op==="===")
+result=actual==compare;
+
+
+if(op==="!==")
+result=actual!=compare;
+
+
+
+log.innerHTML+=
+`
+<br>
+Checking:
+${actual}
+${op}
+${compare}
+`;
+
+
+
+if(result){
+
+block.classList.add("active");
+
+log.innerHTML+=
+"<br>🟢 TRUE";
+
+}
+
+else{
+
+block.classList.add("fail");
+
+log.innerHTML+=
+"<br>🔴 FALSE";
+
+}
+
+
+}
+
+
+
+
+
+if(block.classList.contains("switch")){
+
+
+let variable=
+block.querySelector(".switchVar").value;
+
+
+let value=
+variables[variable];
+
+
+let rows=
+block.querySelectorAll(".caseRow");
+
+
+let found=false;
+
+
+
+rows.forEach(row=>{
+
+
+let c=
+row.children[0].value;
+
+
+let output=
+row.children[1].value;
+
+
+
+if(c==="default")
+return;
+
+
+
+if(c==value){
+
+
+found=true;
+
+
+row.style.background="#166534";
+
+
+log.innerHTML+=
+`
+<br>🟢 CASE ${c}
+
+<br>
+➡ ${output}
+
+`;
+
+}
+
+
+
+});
+
+
+
+if(!found){
+
+log.innerHTML+=
+"<br>🟡 DEFAULT CASE";
+
+}
+
+
+
+block.classList.add("active");
+
+
+}
+
+
+
+
+
+else{
+
+
+block.classList.add("active");
+
+}
+
+
+
+}
+
+
+}
+
+
+
+function wait(){
+
+return new Promise(
+r=>setTimeout(r,1000)
+);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
