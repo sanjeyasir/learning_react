@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Day 5 & 6 - Loops & Functions</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    margin:0;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);
+}
+
+header h1{
+    font-size:40px;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:#1e293b;
+    margin:25px 0;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px #0005;
+}
+
+
+h2{
+    color:#38bdf8;
+}
+
+button{
+    background:#06b6d4;
+    border:none;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin:5px;
+}
+
+button:hover{
+    background:#0284c7;
+}
+
+
+.code{
+    background:#020617;
+    padding:15px;
+    border-radius:10px;
+    font-family:monospace;
+    color:#a7f3d0;
+}
+
+
+.loop-box{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:20px;
+}
+
+
+.number{
+    width:50px;
+    height:50px;
+    background:#334155;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.4s;
+}
+
+
+.active{
+    background:#22c55e;
+    transform:scale(1.2);
+}
+
+
+.console{
+    background:black;
+    padding:15px;
+    min-height:100px;
+    border-radius:10px;
+    font-family:monospace;
+    color:#4ade80;
+}
+
+
+.functions{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+
+.func{
+    background:#334155;
+    padding:15px;
+    border-radius:12px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🚀 JavaScript Journey</h1>
+<h2 style="color:white">Day 5 & 6 / 100</h2>
+
+<p>
+Understanding Loops 🔁 and Functions ⚡
+</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>🔁 Loop Visualizer</h2>
+
+<p>
+A loop repeats a block of code until a condition is satisfied.
+</p>
+
+
+<div class="code">
+
+for(let i = 1; i <= 5; i++){<br>
+&nbsp;&nbsp;console.log(i);<br>
+}
+
+</div>
+
+
+<div class="loop-box">
+
+<div class="number">1</div>
+<div class="number">2</div>
+<div class="number">3</div>
+<div class="number">4</div>
+<div class="number">5</div>
+
+</div>
+
+
+<button onclick="runLoop()">
+Run Loop
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>⚡ Function Playground</h2>
+
+
+<div class="code">
+
+function greet(name){<br>
+&nbsp;&nbsp;return "Hello " + name;<br>
+}
+
+</div>
+
+
+<button onclick="runFunction()">
+Call Function
+</button>
+
+
+<div class="console" id="console">
+Console output...
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>🧠 Types of Functions</h2>
+
+
+<div class="functions">
+
+
+<div class="func">
+<h3>Function Declaration</h3>
+<p>
+function add(){}
+</p>
+</div>
+
+
+<div class="func">
+<h3>Arrow Function</h3>
+<p>
+const add = ()=>{}
+</p>
+</div>
+
+
+<div class="func">
+<h3>Callback</h3>
+<p>
+Function passed into another function
+</p>
+</div>
+
+
+<div class="func">
+<h3>Recursive</h3>
+<p>
+Function calling itself
+</p>
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>🌎 Real World Example</h2>
+
+<p>
+Shopping Cart Application
+</p>
+
+
+<div class="code">
+
+Products Array
+
+↓
+
+Loop through products
+
+↓
+
+Calculate total()
+
+↓
+
+Display bill
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+<h2>💡 What I Learned</h2>
+
+<ul>
+
+<li>Loops reduce repetitive code</li>
+
+<li>Functions make code reusable</li>
+
+<li>Parameters allow dynamic behaviour</li>
+
+<li>Callbacks enable powerful JavaScript patterns</li>
+
+<li>Small concepts build bigger applications</li>
+
+</ul>
+
+
+</div>
+
+
+
+</div>
+
+
+<footer>
+
+#100DaysOfCode | JavaScript Learning Journey 🚀
+
+</footer>
+
+
+
+
+<script>
+
+
+function runLoop(){
+
+let numbers=document.querySelectorAll(".number");
+
+
+numbers.forEach((n,index)=>{
+
+setTimeout(()=>{
+
+numbers.forEach(x=>x.classList.remove("active"));
+
+n.classList.add("active");
+
+
+},index*700);
+
+
+});
+
+
+}
+
+
+
+function runFunction(){
+
+let output=document.getElementById("console");
+
+
+function greet(name){
+
+return "Hello "+name+" 👋";
+
+}
+
+
+output.innerHTML += "<br>"+greet("Developer");
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
