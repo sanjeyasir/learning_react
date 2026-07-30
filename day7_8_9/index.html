@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JavaScript Playground</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 30px;
+      }
+
+      .container {
+        display: flex;
+        gap: 20px;
+      }
+
+      .sidebar {
+        width: 220px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+
+        margin-bottom: 10px;
+
+        background: #1976d2;
+
+        color: white;
+
+        border: none;
+
+        border-radius: 5px;
+
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0d47a1;
+      }
+
+      .run {
+        background: #388e3c;
+      }
+
+      .run:hover {
+        background: #1b5e20;
+      }
+
+      .content {
+        flex: 1;
+
+        background: white;
+
+        padding: 20px;
+
+        border-radius: 10px;
+      }
+
+      textarea {
+        width: 100%;
+
+        height: 350px;
+
+        font-family: Consolas, monospace;
+
+        font-size: 15px;
+
+        padding: 10px;
+      }
+
+      pre {
+        background: #222;
+
+        color: #00ff88;
+
+        padding: 20px;
+
+        min-height: 150px;
+
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>JavaScript Interactive Playground</h1>
+
+    <div class="container">
+      <div class="sidebar">
+        <button onclick="loadLesson(0)">Arrow Functions</button>
+
+        <button onclick="loadLesson(1)">Objects</button>
+
+        <button onclick="loadLesson(2)">Arrays</button>
+
+        <button onclick="loadLesson(3)">Array.map()</button>
+
+        <button onclick="loadLesson(4)">Array.filter()</button>
+
+        <button onclick="loadLesson(5)">Array.reduce()</button>
+
+        <button onclick="loadLesson(6)">Array.find()</button>
+
+        <button onclick="loadLesson(7)">Array.forEach()</button>
+      </div>
+
+      <div class="content">
+        <h2 id="title"></h2>
+
+        <p id="description"></p>
+
+        <h3>Code Editor</h3>
+
+        <textarea id="editor"></textarea>
+
+        <br /><br />
+
+        <button class="run" onclick="runCode()">▶ Run Code</button>
+
+        <h3>Output</h3>
+
+        <pre id="output"></pre>
+      </div>
+    </div>
+
+    <script>
+      const title = document.getElementById("title");
+
+      const description = document.getElementById("description");
+
+      const editor = document.getElementById("editor");
+
+      const output = document.getElementById("output");
+
+      const lessons = [
+        {
+          title: "Arrow Functions",
+
+          description:
+            "Arrow functions provide a shorter syntax for writing functions.",
+
+          code: `
+                // Normal Function
+
+                function add(a,b){
+
+                    return a+b;
+
+                }
+
+
+                console.log(add(5,3));
+
+
+
+                // Arrow Function
+
+                const addArrow=(a,b)=>{
+
+                    return a+b;
+
+                };
+
+
+                console.log(addArrow(5,3));
+
+
+
+                // Implicit Return
+
+                const multiply=(a,b)=>a*b;
+
+
+                console.log(multiply(4,5));
+
+
+
+                // Single Parameter
+
+                const square=num=>num*num;
+
+
+                console.log(square(6));
+
+                `,
+        },
+
+        {
+          title: "Objects",
+
+          description: "Objects store information using key-value pairs.",
+
+          code: `
+
+            const student={
+
+                name:"John",
+
+                age:22,
+
+                degree:"Computer Science",
+
+                greet(){
+
+                    return "Hello "+this.name;
+
+                }
+
+            };
+
+
+
+            console.log(student.name);
+
+
+            console.log(student.greet());
+
+
+            student.age=23;
+
+
+            console.log(student);
+
+            `,
+        },
+
+        {
+          title: "Arrays",
+
+          description: "Arrays store multiple values.",
+
+          code: `
+
+                const fruits=[
+
+                "Apple",
+
+                "Orange",
+
+                "Banana"
+
+                ];
+
+
+                console.log(fruits);
+
+
+                fruits.push("Mango");
+
+
+                console.log(fruits);
+
+
+                fruits.pop();
+
+
+                console.log(fruits);
+
+
+                console.log(fruits.length);
+
+                `,
+        },
+
+        {
+          title: "Array.map()",
+
+          description: "map creates a new array by modifying every element.",
+
+          code: `
+
+            const numbers=[1,2,3,4,5];
+
+
+            const doubled=numbers.map(
+
+            number=>number*2
+
+            );
+
+
+            console.log(doubled);
+
+            `,
+        },
+
+        {
+          title: "Array.filter()",
+
+          description: "filter keeps elements that match a condition.",
+
+          code: `
+
+            const ages=[12,18,22,15,30];
+
+
+            const adults=ages.filter(
+
+            age=>age>=18
+
+            );
+
+
+            console.log(adults);
+
+            `,
+        },
+
+        {
+          title: "Array.reduce()",
+
+          description: "reduce combines values into one result.",
+
+          code: `
+
+                const marks=[80,75,90,95];
+
+
+                const total=marks.reduce(
+
+                (sum,mark)=>sum+mark,
+
+                0
+
+                );
+
+
+                console.log(total);
+
+                `,
+        },
+
+        {
+          title: "Array.find()",
+
+          description: "find returns the first matching element.",
+
+          code: `
+
+                const students=[
+
+                {name:"John",marks:60},
+
+                {name:"Mary",marks:90},
+
+                {name:"David",marks:75}
+
+                ];
+
+
+                const topper=students.find(
+
+                student=>student.marks>80
+
+                );
+
+
+                console.log(topper);
+
+                `,
+        },
+
+        {
+          title: "Array.forEach()",
+
+          description: "forEach runs a function for every element.",
+
+          code: `
+
+            const colours=[
+
+            "Red",
+
+            "Blue",
+
+            "Green"
+
+            ];
+
+
+            colours.forEach(
+
+            (colour,index)=>{
+
+            console.log(index,colour);
+
+            }
+
+            );
+
+            `,
+        },
+      ];
+
+      function loadLesson(index) {
+        let lesson = lessons[index];
+
+        title.textContent = lesson.title;
+
+        description.textContent = lesson.description;
+
+        editor.value = lesson.code;
+
+        output.textContent = "";
+      }
+
+      function runCode() {
+        output.textContent = "";
+
+        const originalConsole = console.log;
+
+        console.log = (...args) => {
+          output.textContent += args.join(" ") + "\n";
+        };
+
+        try {
+          eval(editor.value);
+        } catch (error) {
+          output.textContent = "Error: " + error.message;
+        }
+
+        console.log = originalConsole;
+      }
+
+      loadLesson(0);
+    </script>
+  </body>
+</html>

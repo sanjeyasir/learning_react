@@ -1,400 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>What is JavaScript?</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI', sans-serif;
-}
-
-body{
-    min-height:100vh;
-    background:
-    linear-gradient(135deg,#0f172a,#1e293b);
-    color:white;
-    overflow-x:hidden;
-}
-
-/* Animated Background */
-
-.circle{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(80px);
-    opacity:.5;
-    animation:move 10s infinite alternate;
-}
-
-.c1{
-    width:300px;
-    height:300px;
-    background:#f7df1e;
-    top:10%;
-    left:5%;
-}
-
-.c2{
-    width:350px;
-    height:350px;
-    background:#2563eb;
-    right:5%;
-    bottom:10%;
-}
-
-@keyframes move{
-    from{
-        transform:translateY(0);
-    }
-    to{
-        transform:translateY(80px);
-    }
-}
-
-
-.container{
-    width:90%;
-    max-width:1100px;
-    margin:auto;
-    padding:50px 0;
-    position:relative;
-}
-
-
-/* Hero */
-
-.hero{
-    text-align:center;
-    padding:40px;
-}
-
-
-.logo{
-    width:100px;
-    height:100px;
-    margin:auto;
-    background:#f7df1e;
-    color:#111827;
-    font-size:50px;
-    font-weight:bold;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:20px;
-    box-shadow:0 0 40px #f7df1e;
-}
-
-
-h1{
-    font-size:3rem;
-    margin-top:25px;
-}
-
-.hero span{
-    color:#f7df1e;
-}
-
-
-.subtitle{
-    margin-top:15px;
-    color:#cbd5e1;
-    font-size:1.2rem;
-}
-
-
-/* Cards */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-    margin-top:50px;
-}
-
-
-.card{
-
-    background:rgba(255,255,255,.1);
-    backdrop-filter:blur(15px);
-    padding:25px;
-    border-radius:20px;
-    border:1px solid rgba(255,255,255,.2);
-
-    transition:.3s;
-
-}
-
-
-.card:hover{
-
-    transform:translateY(-10px);
-    background:rgba(255,255,255,.18);
-
-}
-
-
-.card h2{
-    color:#f7df1e;
-    margin-bottom:15px;
-}
-
-
-
-.code-box{
-
-    margin-top:40px;
-    background:#020617;
-    padding:25px;
-    border-radius:20px;
-    border-left:5px solid #f7df1e;
-
-    font-family:monospace;
-    color:#38bdf8;
-
-}
-
-
-
-button{
-
-    margin-top:20px;
-    padding:15px 30px;
-    border:none;
-    border-radius:30px;
-    cursor:pointer;
-
-    background:#f7df1e;
-    color:#111827;
-
-    font-weight:bold;
-    font-size:16px;
-
-}
-
-
-.output{
-
-    margin-top:20px;
-    color:#22c55e;
-    font-size:20px;
-
-}
-
-
-
-footer{
-
-    text-align:center;
-    margin-top:60px;
-    color:#94a3b8;
-
-}
-
-
-/* Mobile */
-
-@media(max-width:600px){
-
-h1{
-    font-size:2rem;
-}
-
-.hero{
-    padding:20px;
-}
-
-}
-
-</style>
-
-</head>
-
-
-<body>
-
-
-<div class="circle c1"></div>
-<div class="circle c2"></div>
-
-
-<div class="container">
-
-
-<section class="hero">
-
-
-<div class="logo">
-JS
-</div>
-
-
-<h1>
-What is <span>JavaScript?</span>
-</h1>
-
-
-<p class="subtitle">
-The programming language that brings websites to life 🚀
-</p>
-
-
-</section>
-
-
-
-<section class="grid">
-
-
-<div class="card">
-
-<h2>🌐 The Web Brain</h2>
-
-<p>
-HTML creates the structure,
-CSS creates the style,
-but JavaScript creates the intelligence
-and interaction.
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h2>⚡ What Can JS Do?</h2>
-
-<p>
-• Change website content<br>
-• Handle user actions<br>
-• Create animations<br>
-• Communicate with servers<br>
-• Build applications
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h2>🧠 Where is JS Used?</h2>
-
-<p>
-Frontend websites,
-mobile apps,
-backend systems,
-AI tools,
-games,
-and even IoT applications.
-</p>
-
-</div>
-
-
-
-</section>
-
-
-
-<div class="code-box">
-
-
-<h2>Try JavaScript Live 👇</h2>
-
-
-<pre>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>What is JavaScript?</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.5;
+        animation: move 10s infinite alternate;
+      }
+
+      .c1 {
+        width: 300px;
+        height: 300px;
+        background: #f7df1e;
+        top: 10%;
+        left: 5%;
+      }
+
+      .c2 {
+        width: 350px;
+        height: 350px;
+        background: #2563eb;
+        right: 5%;
+        bottom: 10%;
+      }
+
+      @keyframes move {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(80px);
+        }
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+        padding: 50px 0;
+        position: relative;
+      }
+
+      /* Hero */
+
+      .hero {
+        text-align: center;
+        padding: 40px;
+      }
+
+      .logo {
+        width: 100px;
+        height: 100px;
+        margin: auto;
+        background: #f7df1e;
+        color: #111827;
+        font-size: 50px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        box-shadow: 0 0 40px #f7df1e;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-top: 25px;
+      }
+
+      .hero span {
+        color: #f7df1e;
+      }
+
+      .subtitle {
+        margin-top: 15px;
+        color: #cbd5e1;
+        font-size: 1.2rem;
+      }
+
+      /* Cards */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 50px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .card h2 {
+        color: #f7df1e;
+        margin-bottom: 15px;
+      }
+
+      .code-box {
+        margin-top: 40px;
+        background: #020617;
+        padding: 25px;
+        border-radius: 20px;
+        border-left: 5px solid #f7df1e;
+
+        font-family: monospace;
+        color: #38bdf8;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+
+        background: #f7df1e;
+        color: #111827;
+
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .output {
+        margin-top: 20px;
+        color: #22c55e;
+        font-size: 20px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 60px;
+        color: #94a3b8;
+      }
+
+      /* Mobile */
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        .hero {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+
+    <div class="container">
+      <section class="hero">
+        <div class="logo">JS</div>
+
+        <h1>What is <span>JavaScript?</span></h1>
+
+        <p class="subtitle">
+          The programming language that brings websites to life 🚀
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>🌐 The Web Brain</h2>
+
+          <p>
+            HTML creates the structure, CSS creates the style, but JavaScript
+            creates the intelligence and interaction.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>⚡ What Can JS Do?</h2>
+
+          <p>
+            • Change website content<br />
+            • Handle user actions<br />
+            • Create animations<br />
+            • Communicate with servers<br />
+            • Build applications
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>🧠 Where is JS Used?</h2>
+
+          <p>
+            Frontend websites, mobile apps, backend systems, AI tools, games,
+            and even IoT applications.
+          </p>
+        </div>
+      </section>
+
+      <div class="code-box">
+        <h2>Try JavaScript Live 👇</h2>
+
+        <pre>
 let message = "Hello JavaScript!";
 
 document.getElementById(
 "demo"
 ).innerHTML = message;
 
-</pre>
+</pre
+        >
 
+        <button onclick="runJS()">Run Code</button>
 
-<button onclick="runJS()">
-Run Code
-</button>
+        <div class="output" id="demo">Waiting for JavaScript...</div>
+      </div>
 
+      <section class="grid">
+        <div class="card">
+          <h2>🔧 How JavaScript Works</h2>
 
-<div class="output" id="demo">
+          <p>
+            1. User interacts with webpage<br />
+            2. Browser executes JavaScript<br />
+            3. JavaScript changes the webpage dynamically
+          </p>
+        </div>
 
-Waiting for JavaScript...
+        <div class="card">
+          <h2>🚀 Why Learn JS?</h2>
 
-</div>
+          <p>
+            JavaScript is one of the world's most popular programming languages
+            and powers millions of applications.
+          </p>
+        </div>
+      </section>
 
+      <footer>
+        Created for learning JavaScript 💛 <br />
+        © Sanjey Asirvatham
+      </footer>
+    </div>
 
-</div>
-
-
-
-<section class="grid">
-
-
-<div class="card">
-
-<h2>🔧 How JavaScript Works</h2>
-
-<p>
-1. User interacts with webpage<br>
-2. Browser executes JavaScript<br>
-3. JavaScript changes the webpage dynamically
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h2>🚀 Why Learn JS?</h2>
-
-<p>
-JavaScript is one of the world's
-most popular programming languages
-and powers millions of applications.
-</p>
-
-</div>
-
-
-</section>
-
-
-
-<footer>
-
-Created for learning JavaScript 💛 <br>
-© Sanjey Asirvatham
-
-</footer>
-
-
-</div>
-
-
-
-<script>
-
-
-function runJS(){
-
-document.getElementById("demo").innerHTML =
-"🎉 JavaScript is running! The page just changed dynamically.";
-
-}
-
-
-</script>
-
-
-</body>
+    <script>
+      function runJS() {
+        document.getElementById("demo").innerHTML =
+          "🎉 JavaScript is running! The page just changed dynamically.";
+      }
+    </script>
+  </body>
 </html>

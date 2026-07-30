@@ -1,510 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
+    <title>JavaScript Visual Decision Engine</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #020617;
+        color: white;
+      }
+
+      header {
+        text-align: center;
+        padding: 35px;
+      }
+
+      header h1 {
+        font-size: 38px;
+        color: #38bdf8;
+      }
 
-<title>JavaScript Visual Decision Engine</title>
+      .container {
+        width: 95%;
+        margin: auto;
+      }
 
-<style>
+      .layout {
+        display: grid;
+        grid-template-columns: 280px 1fr 320px;
+        gap: 20px;
+      }
 
-*{
-box-sizing:border-box;
-font-family:"Segoe UI",sans-serif;
-}
+      .panel {
+        background: #0f172a;
+        padding: 20px;
+        border-radius: 20px;
+        border: 1px solid #334155;
+      }
 
-body{
-margin:0;
-background:#020617;
-color:white;
-}
+      h2 {
+        color: #7dd3fc;
+      }
 
+      button {
+        background: #06b6d4;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 8px;
+        color: white;
+        cursor: pointer;
+      }
 
-header{
-text-align:center;
-padding:35px;
-}
+      button:hover {
+        background: #0284c7;
+      }
 
-header h1{
-font-size:38px;
-color:#38bdf8;
-}
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 8px;
+        border: none;
+      }
 
+      /* Variables */
 
+      .variable {
+        background: #1e293b;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 10px;
 
-.container{
-width:95%;
-margin:auto;
-}
+        display: flex;
+        justify-content: space-between;
+      }
 
+      /* Toolbox */
 
+      .toolbox div {
+        background: #1e293b;
+        padding: 15px;
+        margin: 12px 0;
+        border-radius: 10px;
+        cursor: grab;
+      }
 
-.layout{
+      /* Flow */
 
-display:grid;
-grid-template-columns:280px 1fr 320px;
-gap:20px;
+      .flow {
+        min-height: 650px;
 
-}
+        background: #111827;
 
+        border: 2px dashed #475569;
 
-.panel{
+        padding: 20px;
 
-background:#0f172a;
-padding:20px;
-border-radius:20px;
-border:1px solid #334155;
+        border-radius: 20px;
+      }
 
-}
+      .block {
+        position: relative;
 
+        width: 340px;
 
+        margin: 20px auto;
 
-h2{
-color:#7dd3fc;
-}
+        padding: 20px;
 
+        border-radius: 15px;
 
+        text-align: center;
 
-button{
+        background: #1e293b;
 
-background:#06b6d4;
-border:none;
-padding:8px 15px;
-border-radius:8px;
-color:white;
-cursor:pointer;
+        border: 2px solid #38bdf8;
 
-}
+        transition: 0.5s;
+      }
 
+      .if {
+        background: #312e81;
+      }
 
-button:hover{
-background:#0284c7;
-}
+      .switch {
+        background: #78350f;
+      }
 
+      .else {
+        background: #450a0a;
+      }
 
+      .output {
+        background: #14532d;
+      }
 
-input,select{
+      .remove {
+        position: absolute;
 
-width:100%;
-padding:8px;
-margin:5px 0;
-border-radius:8px;
-border:none;
+        right: 10px;
 
-}
+        top: 10px;
 
+        background: #ef4444;
 
+        font-size: 12px;
 
-/* Variables */
+        padding: 5px;
+      }
 
-.variable{
+      .active {
+        box-shadow: 0 0 30px #22c55e;
 
-background:#1e293b;
-padding:10px;
-margin:8px 0;
-border-radius:10px;
+        transform: scale(1.05);
+      }
 
-display:flex;
-justify-content:space-between;
+      .fail {
+        box-shadow: 0 0 30px #ef4444;
+      }
 
-}
+      .caseRow {
+        display: flex;
 
+        gap: 5px;
 
+        margin: 8px 0;
+      }
 
+      .caseRow input {
+        flex: 1;
+      }
 
-/* Toolbox */
+      .caseRow button {
+        background: #ef4444;
+      }
 
+      .log {
+        height: 350px;
 
-.toolbox div{
+        overflow: auto;
 
-background:#1e293b;
-padding:15px;
-margin:12px 0;
-border-radius:10px;
-cursor:grab;
+        background: #020617;
 
-}
+        padding: 15px;
 
+        border-radius: 15px;
 
+        color: #4ade80;
 
-/* Flow */
+        font-family: monospace;
+      }
+    </style>
+  </head>
 
-.flow{
+  <body>
+    <header>
+      <h1>⚡ JavaScript Visual Decision Engine</h1>
 
-min-height:650px;
+      <p>Build and execute IF, ELSE and SWITCH logic visually</p>
+    </header>
 
-background:#111827;
+    <div class="container">
+      <div class="layout">
+        <!-- LEFT -->
 
-border:2px dashed #475569;
+        <div class="panel">
+          <h2>📦 Variables</h2>
 
-padding:20px;
+          <button onclick="createVariable()">+ Add Variable</button>
 
-border-radius:20px;
+          <div id="variables"></div>
 
-}
+          <hr />
 
+          <h2>🧩 Blocks</h2>
 
+          <div class="toolbox">
+            <div draggable="true" ondragstart="drag(event, 'if')">
+              ❓ IF Condition
+            </div>
 
-.block{
+            <div draggable="true" ondragstart="drag(event, 'else')">
+              🔴 ELSE
+            </div>
 
-position:relative;
+            <div draggable="true" ondragstart="drag(event, 'switch')">
+              🎯 SWITCH CASE
+            </div>
 
-width:340px;
+            <div draggable="true" ondragstart="drag(event, 'output')">
+              ✅ OUTPUT
+            </div>
+          </div>
+        </div>
 
-margin:20px auto;
+        <!-- CENTER -->
 
-padding:20px;
+        <div class="panel">
+          <h2>🚀 Flow</h2>
 
-border-radius:15px;
+          <div
+            id="flow"
+            class="flow"
+            ondragover="allow(event)"
+            ondrop="drop(event)"
+          >
+            START
+          </div>
 
-text-align:center;
+          <br />
 
-background:#1e293b;
+          <button onclick="runFlow()">▶ Run</button>
+        </div>
 
-border:2px solid #38bdf8;
+        <!-- RIGHT -->
 
-transition:.5s;
+        <div class="panel">
+          <h2>📜 Execution</h2>
 
-}
+          <div id="log" class="log">Waiting...</div>
+        </div>
+      </div>
+    </div>
 
+    <script>
+      let variables = {};
 
+      function createVariable() {
+        let name = prompt("Variable name");
 
-.if{
+        let value = prompt("Value");
 
-background:#312e81;
+        if (!name) return;
 
-}
+        variables[name] = value;
 
+        renderVariables();
+      }
 
+      function renderVariables() {
+        let div = document.getElementById("variables");
 
-.switch{
+        div.innerHTML = "";
 
-background:#78350f;
-
-}
-
-
-
-.else{
-
-background:#450a0a;
-
-}
-
-
-
-.output{
-
-background:#14532d;
-
-}
-
-
-
-
-.remove{
-
-position:absolute;
-
-right:10px;
-
-top:10px;
-
-background:#ef4444;
-
-font-size:12px;
-
-padding:5px;
-
-}
-
-
-
-.active{
-
-box-shadow:
-0 0 30px #22c55e;
-
-transform:scale(1.05);
-
-}
-
-
-.fail{
-
-box-shadow:
-0 0 30px #ef4444;
-
-}
-
-
-
-
-.caseRow{
-
-display:flex;
-
-gap:5px;
-
-margin:8px 0;
-
-}
-
-
-
-.caseRow input{
-
-flex:1;
-
-}
-
-
-
-.caseRow button{
-
-background:#ef4444;
-
-}
-
-
-
-
-.log{
-
-height:350px;
-
-overflow:auto;
-
-background:#020617;
-
-padding:15px;
-
-border-radius:15px;
-
-color:#4ade80;
-
-font-family:monospace;
-
-}
-
-
-
-</style>
-
-
-</head>
-
-
-<body>
-
-
-
-<header>
-
-<h1>
-⚡ JavaScript Visual Decision Engine
-</h1>
-
-<p>
-Build and execute IF, ELSE and SWITCH logic visually
-</p>
-
-</header>
-
-
-
-
-<div class="container">
-
-
-<div class="layout">
-
-
-
-<!-- LEFT -->
-
-
-<div class="panel">
-
-
-<h2>📦 Variables</h2>
-
-
-<button onclick="createVariable()">
-+ Add Variable
-</button>
-
-
-<div id="variables"></div>
-
-
-
-<hr>
-
-
-<h2>🧩 Blocks</h2>
-
-
-<div class="toolbox">
-
-
-<div draggable="true"
-ondragstart="drag(event,'if')">
-
-❓ IF Condition
-
-</div>
-
-
-
-<div draggable="true"
-ondragstart="drag(event,'else')">
-
-🔴 ELSE
-
-</div>
-
-
-
-<div draggable="true"
-ondragstart="drag(event,'switch')">
-
-🎯 SWITCH CASE
-
-</div>
-
-
-
-<div draggable="true"
-ondragstart="drag(event,'output')">
-
-✅ OUTPUT
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- CENTER -->
-
-
-<div class="panel">
-
-
-<h2>
-🚀 Flow
-</h2>
-
-
-<div id="flow"
-class="flow"
-ondragover="allow(event)"
-ondrop="drop(event)">
-
-START
-
-</div>
-
-
-<br>
-
-
-<button onclick="runFlow()">
-▶ Run
-</button>
-
-
-</div>
-
-
-
-
-
-<!-- RIGHT -->
-
-
-<div class="panel">
-
-
-<h2>
-📜 Execution
-</h2>
-
-
-<div id="log"
-class="log">
-
-Waiting...
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-</div>
-
-
-
-
-
-<script>
-
-
-let variables={};
-
-
-
-function createVariable(){
-
-
-let name=
-prompt("Variable name");
-
-
-let value=
-prompt("Value");
-
-
-
-if(!name)return;
-
-
-
-variables[name]=value;
-
-
-renderVariables();
-
-
-}
-
-
-
-function renderVariables(){
-
-
-let div=
-document.getElementById("variables");
-
-
-div.innerHTML="";
-
-
-
-Object.keys(variables)
-.forEach(v=>{
-
-
-div.innerHTML+=`
+        Object.keys(variables).forEach((v) => {
+          div.innerHTML += `
 
 <div class="variable">
 
@@ -519,516 +305,285 @@ ${variables[v]}
 
 
 `;
+        });
+      }
 
-});
+      function drag(e, type) {
+        e.dataTransfer.setData("type", type);
+      }
 
+      function allow(e) {
+        e.preventDefault();
+      }
 
-}
+      function drop(e) {
+        e.preventDefault();
 
+        let type = e.dataTransfer.getData("type");
 
+        let id = Date.now();
 
+        let block = document.createElement("div");
 
-function drag(e,type){
+        block.id = id;
 
-e.dataTransfer
-.setData("type",type);
+        block.className = "block " + type;
 
-}
+        let html = "";
 
+        html += `
 
+                <button class="remove"
+                onclick="removeBlock(${id})">
+                🗑
+                </button>
 
-function allow(e){
+                `;
 
-e.preventDefault();
+        if (type === "if") {
+          html += `
 
-}
+                <h3>❓ IF CONDITION</h3>
 
 
+                <select class="var">
 
+                ${Object.keys(variables)
+                .map((v) => `<option>${v}</option>`)
+                .join("")}
 
-function drop(e){
+                </select>
 
-e.preventDefault();
 
 
-let type=
-e.dataTransfer.getData("type");
+                <select class="operator">
 
+                <option>></option>
+                <option><</option>
+                <option>===</option>
+                <option>!==</option>
 
+                </select>
 
-let id=
-Date.now();
 
+                <input class="compare"
+                placeholder="value">
 
 
-let block=
-document.createElement("div");
+                `;
+        }
 
+        if (type === "switch") {
+          html += `
 
-block.id=id;
+            <h3>🎯 SWITCH CASE</h3>
 
 
-block.className=
-"block "+type;
+            <select class="switchVar">
 
+            ${Object.keys(variables)
+            .map((v) => `<option>${v}</option>`)
+            .join("")}
 
+            </select>
 
-let html="";
 
 
+            <div class="cases">
 
-html+=`
 
-<button class="remove"
-onclick="removeBlock(${id})">
-🗑
-</button>
+            </div>
 
-`;
 
+            <button onclick="addCase(this)">
+            + Add Case
+            </button>
 
 
 
-if(type==="if"){
+            <button onclick="addDefault(this)">
+            + Default
+            </button>
 
 
-html+=`
+            `;
+        }
 
-<h3>❓ IF CONDITION</h3>
+        if (type === "else") {
+          html += `
 
+                <h3>
+                🔴 ELSE
+                </h3>
 
-<select class="var">
+                `;
 
-${Object.keys(variables)
-.map(v=>`<option>${v}</option>`)
-.join("")}
+        }
 
-</select>
+        if (type === "output") {
+          html += `
 
+                <h3>
+                ✅ OUTPUT
+                </h3>
 
+                `;
+        }
 
-<select class="operator">
+        block.innerHTML = html;
 
-<option>></option>
-<option><</option>
-<option>===</option>
-<option>!==</option>
+        document.getElementById("flow").appendChild(block);
+      }
 
-</select>
+      function removeBlock(id) {
+        document.getElementById(id).remove();
+      }
 
+      function addCase(btn) {
+        let cases = btn.previousElementSibling;
 
-<input class="compare"
-placeholder="value">
+        let row = document.createElement("div");
 
+        row.className = "caseRow";
 
-`;
+        row.innerHTML = `
 
-}
+        <input placeholder="case">
 
+        <input placeholder="output">
 
 
+        <button onclick="this.parentElement.remove()">
+        ❌
+        </button>
 
 
-if(type==="switch"){
+        `;
 
+        cases.appendChild(row);
+      }
 
-html+=`
+      function addDefault(btn) {
+        let cases = btn.previousElementSibling.previousElementSibling;
 
-<h3>🎯 SWITCH CASE</h3>
+        let row = document.createElement("div");
 
+        row.className = "caseRow";
 
-<select class="switchVar">
+        row.innerHTML = `
 
-${Object.keys(variables)
-.map(v=>`<option>${v}</option>`)
-.join("")}
+            <input value="default" disabled>
 
-</select>
+            <input placeholder="default output">
 
 
+            <button onclick="this.parentElement.remove()">
+            ❌
+            </button>
 
-<div class="cases">
+            `;
 
+        cases.appendChild(row);
+      }
 
-</div>
+      async function runFlow() {
+        let log = document.getElementById("log");
 
+        log.innerHTML = "";
 
-<button onclick="addCase(this)">
-+ Add Case
-</button>
+        let blocks = document.querySelectorAll(".block");
 
+        for (let block of blocks) {
+          block.classList.remove("active", "fail");
 
+          await wait();
 
-<button onclick="addDefault(this)">
-+ Default
-</button>
+          log.innerHTML += "<br>▶ Running " + block.innerText.split("\n")[0];
 
+          if (block.classList.contains("if")) {
+          
+            let variable = block.querySelector(".var").value;
 
-`;
+            let op = block.querySelector(".operator").value;
 
-}
+            let compare = block.querySelector(".compare").value;
 
+            let actual = variables[variable];
 
+            let result = false;
 
+            if (op == ">") result = actual > compare;
 
+            if (op == "<") result = actual < compare;
 
-if(type==="else"){
+            if (op === "===") result = actual == compare;
 
+            if (op === "!==") result = actual != compare;
 
-html+=`
+            log.innerHTML += `
+                                <br>
+                                Checking:
+                                ${actual}
+                                ${op}
+                                ${compare}
+                                `;
 
-<h3>
-🔴 ELSE
-</h3>
+            if (result) {
+              block.classList.add("active");
 
-`;
+              log.innerHTML += "<br>🟢 TRUE";
+            } else {
+              block.classList.add("fail");
 
-}
+              log.innerHTML += "<br>🔴 FALSE";
+            }
+          }
 
+          if (block.classList.contains("switch")) {
+            let variable = block.querySelector(".switchVar").value;
 
+            let value = variables[variable];
 
+            let rows = block.querySelectorAll(".caseRow");
 
+            let found = false;
 
-if(type==="output"){
+            rows.forEach((row) => {
+              let c = row.children[0].value;
 
+              let output = row.children[1].value;
 
-html+=`
+              if (c === "default") return;
 
-<h3>
-✅ OUTPUT
-</h3>
+              if (c == value) {
+                found = true;
 
-`;
+                row.style.background = "#166534";
 
-}
+                log.innerHTML += `
+                                <br>🟢 CASE ${c}
 
+                                <br>
+                                ➡ ${output}
 
+                                `;
+              }
+            });
 
-block.innerHTML=html;
+            if (!found) {
+              log.innerHTML += "<br>🟡 DEFAULT CASE";
+            }
 
+            block.classList.add("active");
+          } else {
+            block.classList.add("active");
+          }
+        }
+      }
 
-document.getElementById("flow")
-.appendChild(block);
-
-
-}
-
-
-
-
-
-function removeBlock(id){
-
-document.getElementById(id)
-.remove();
-
-}
-
-
-
-
-
-
-function addCase(btn){
-
-
-let cases=
-btn.previousElementSibling;
-
-
-let row=
-document.createElement("div");
-
-
-row.className="caseRow";
-
-
-row.innerHTML=`
-
-<input placeholder="case">
-
-<input placeholder="output">
-
-
-<button onclick="this.parentElement.remove()">
-❌
-</button>
-
-
-`;
-
-
-
-cases.appendChild(row);
-
-
-}
-
-
-
-
-
-function addDefault(btn){
-
-
-let cases=
-btn.previousElementSibling.previousElementSibling;
-
-
-
-let row=
-document.createElement("div");
-
-
-row.className="caseRow";
-
-
-row.innerHTML=`
-
-<input value="default" disabled>
-
-<input placeholder="default output">
-
-
-<button onclick="this.parentElement.remove()">
-❌
-</button>
-
-`;
-
-
-
-cases.appendChild(row);
-
-
-}
-
-
-
-
-
-async function runFlow(){
-
-
-let log=
-document.getElementById("log");
-
-
-log.innerHTML="";
-
-
-
-let blocks=
-document.querySelectorAll(".block");
-
-
-
-for(let block of blocks){
-
-
-
-block.classList.remove(
-"active",
-"fail"
-);
-
-
-
-await wait();
-
-
-
-log.innerHTML+=
-"<br>▶ Running "
-+
-block.innerText.split("\n")[0];
-
-
-
-
-
-if(block.classList.contains("if")){
-
-
-let variable=
-block.querySelector(".var").value;
-
-
-let op=
-block.querySelector(".operator").value;
-
-
-let compare=
-block.querySelector(".compare").value;
-
-
-let actual=
-variables[variable];
-
-
-
-let result=false;
-
-
-if(op==">")
-result=actual>compare;
-
-
-if(op=="<")
-result=actual<compare;
-
-
-if(op==="===")
-result=actual==compare;
-
-
-if(op==="!==")
-result=actual!=compare;
-
-
-
-log.innerHTML+=
-`
-<br>
-Checking:
-${actual}
-${op}
-${compare}
-`;
-
-
-
-if(result){
-
-block.classList.add("active");
-
-log.innerHTML+=
-"<br>🟢 TRUE";
-
-}
-
-else{
-
-block.classList.add("fail");
-
-log.innerHTML+=
-"<br>🔴 FALSE";
-
-}
-
-
-}
-
-
-
-
-
-if(block.classList.contains("switch")){
-
-
-let variable=
-block.querySelector(".switchVar").value;
-
-
-let value=
-variables[variable];
-
-
-let rows=
-block.querySelectorAll(".caseRow");
-
-
-let found=false;
-
-
-
-rows.forEach(row=>{
-
-
-let c=
-row.children[0].value;
-
-
-let output=
-row.children[1].value;
-
-
-
-if(c==="default")
-return;
-
-
-
-if(c==value){
-
-
-found=true;
-
-
-row.style.background="#166534";
-
-
-log.innerHTML+=
-`
-<br>🟢 CASE ${c}
-
-<br>
-➡ ${output}
-
-`;
-
-}
-
-
-
-});
-
-
-
-if(!found){
-
-log.innerHTML+=
-"<br>🟡 DEFAULT CASE";
-
-}
-
-
-
-block.classList.add("active");
-
-
-}
-
-
-
-
-
-else{
-
-
-block.classList.add("active");
-
-}
-
-
-
-}
-
-
-}
-
-
-
-function wait(){
-
-return new Promise(
-r=>setTimeout(r,1000)
-);
-
-}
-
-</script>
-
-
-</body>
+      function wait() {
+        return new Promise((r) => setTimeout(r, 1000));
+      }
+    </script>
+  </body>
 </html>
